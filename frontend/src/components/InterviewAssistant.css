@@ -1,0 +1,86 @@
+/* Attractive background and layout for InterviewAssistant */
+.attractive-bg {
+    background: linear-gradient(135deg, #e0e7ff 0%, #f5f7fa 100%);
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(60, 60, 120, 0.12);
+    padding: 32px;
+    margin: 32px auto;
+    max-width: 700px;
+}
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    color: #3b3b6d;
+    margin-bottom: 24px;
+    font-weight: 700;
+}
+.input-section {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+.input-block {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+.input-block label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #2d2d4d;
+}
+.input-block textarea {
+    border-radius: 8px;
+    border: 1px solid #b3b3d1;
+    padding: 12px;
+    font-size: 1rem;
+    resize: vertical;
+    min-height: 80px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(60, 60, 120, 0.04);
+}
+.controls {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+.listen-btn, .stop-btn, .answer-btn {
+    padding: 10px 24px;
+    border-radius: 8px;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+.listen-btn {
+    background: #4f8cff;
+    color: #fff;
+}
+.listen-btn:disabled {
+    background: #b3d1ff;
+    color: #fff;
+    cursor: not-allowed;
+}
+.stop-btn {
+    background: #ff4f4f;
+    color: #fff;
+}
+.stop-btn:disabled {
+    background: #ffd1d1;
+    color: #fff;
+    cursor: not-allowed;
+}
+.answer-btn {
+    background: #3b3b6d;
+    color: #fff;
+}
+.answer-btn:disabled {
+    background: #b3b3d1;
+    color: #fff;
+    cursor: not-allowed;
+}
+.content-area {
+    margin-top: 16px;
+}
