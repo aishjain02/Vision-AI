@@ -2,6 +2,7 @@
 const express = require('express');
 const router = express.Router();
 const { generateAnswer, summarizeInterview } = require('../services/geminiService');
+const interviewMemory = {};
 
 // Mock transcription endpoint (replace with real-time transcription logic)
 router.post('/transcribe', async (req, res) => {
@@ -14,14 +15,26 @@ router.post('/transcribe', async (req, res) => {
 
 // Endpoint to get AI answer
 router.post('/answer', async (req, res) => {
-    const { question, resumeText, context, modelChoice } = req.body;
+    const { question, resumeText, context, interviewId } = req.body;
 
     if (!question) {
         return res.status(400).json({ error: "Question is required." });
     }
 
+    // Use interviewId to track memory
+    let memory = '';
+    if (interviewId) {
+        if (!interviewMemory[interviewId]) interviewMemory[interviewId] = [];
+        // Add previous Q&A to memory
+        memory = interviewMemory[interviewId].map(item => `Q: ${item.question}\nA: ${item.answer}`).join('\n');
+    }
+
     try {
-        const answer = await generateAnswer(question, resumeText, context, modelChoice || "gemini");
+        const answer = await generateAnswer(question, resumeText, context, "gemini", memory);
+        // Save to memory
+        if (interviewId) {
+            interviewMemory[interviewId].push({ question, answer });
+        }
         res.json({ answer });
     } catch (error) {
         console.error("API Error generating answer:", error);

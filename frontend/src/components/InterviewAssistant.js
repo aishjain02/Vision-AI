@@ -14,7 +14,8 @@ function InterviewAssistant() {
         setAnswer('');
     };
     const [transcript, setTranscript] = useState('');
-    const [selectedModel, setSelectedModel] = useState('grok');
+    // Only Gemini model is used
+        // Remove model selection, always use Gemini
     const [jobFileName, setJobFileName] = useState('');
     const [resumeFileName, setResumeFileName] = useState('');
     // File upload handlers
@@ -85,8 +86,9 @@ function InterviewAssistant() {
         }
     };
 
-    // Button to trigger AI answer instantly
+    // Button to trigger AI answer instantly and stop listening
     const handleAnswerMe = () => {
+        stopListening();
         correctTranscript(rawTranscript);
     };
 
@@ -127,8 +129,7 @@ function InterviewAssistant() {
                     question,
                     resumeText,
                     jobDescription,
-                    professional: true,
-                    modelChoice: selectedModel
+                    professional: true
                 }),
             });
 
@@ -191,19 +192,7 @@ function InterviewAssistant() {
                 <button className="clear-btn" onClick={handleClear} style={{background:'#ffb347',color:'#fff',borderRadius:6,border:'none',padding:'8px 16px',cursor:'pointer'}}>
                     Clear
                 </button>
-                <div style={{display:'flex',alignItems:'center',gap:'8px',marginLeft:'16px'}}>
-                    <span style={{fontWeight:600}}>Choose Model:</span>
-                    <button
-                        style={{marginRight:8, background:selectedModel==='gemini'?'#3b3b6d':'#b3b3d1', color:'#fff', borderRadius:6, border:'none', padding:'8px 16px', cursor:'pointer'}}
-                        onClick={()=>setSelectedModel('gemini')}
-                        disabled={selectedModel==='gemini'}
-                    >Gemini</button>
-                    <button
-                        style={{background:selectedModel==='grok'?'#4f8cff':'#b3b3d1', color:'#fff', borderRadius:6, border:'none', padding:'8px 16px', cursor:'pointer'}}
-                        onClick={()=>setSelectedModel('grok')}
-                        disabled={selectedModel==='grok'}
-                    >Grok</button>
-                </div>
+                <div style={{marginLeft:'16px',fontWeight:600,color:'#3b3b6d',fontSize:'1.1em'}}>Model: Gemini</div>
             </div>
 
             <div className="content-area" style={{display:'flex',gap:'32px',marginTop:'16px',alignItems:'stretch'}}>
